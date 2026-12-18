@@ -58,198 +58,200 @@
       <button type="button" onclick="window.print()" class="outline">طباعة الكشف</button>
     </div>
 
-    <table class="grades-table">
-      <thead>
-        <tr>
-          <th class="col-subject">المواد</th>
-          <th>معامل</th>
-          <th>معفى</th>
-          <th>التقييم المستمر /20</th>
-          <th>أعمال تطبيقية / تعبير شفوي /20</th>
-          <th>معدل الفروض /20</th>
-          <th>اختبار /40</th>
-          <th>معدل المادة /20</th>
-          <th>الجداء</th>
-          <th>تقديرات عامة</th>
-        </tr>
-      </thead>
-      <tbody id="grades-body">
-        <!-- العربية -->
-        <tr>
-          <td class="subject-name">اللغة العربية وآدابها</td>
-          <td><input type="number" id="arabic_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="arabic_exempt" py-change="toggle_exempt" data-id="arabic" /></td>
-          <td><input type="number" id="arabic_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="arabic_tp" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="arabic_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="arabic_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="arabic_avg" class="out">—</td>
-          <td id="arabic_prod" class="out">—</td>
-          <td id="arabic_note" class="note">—</td>
-        </tr>
-        <!-- الرياضيات -->
-        <tr>
-          <td class="subject-name">الرياضيات</td>
-          <td><input type="number" id="math_coeff" value="5" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="math_exempt" py-change="toggle_exempt" data-id="math" /></td>
-          <td><input type="number" id="math_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="math_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="math_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="math_avg" class="out">—</td>
-          <td id="math_prod" class="out">—</td>
-          <td id="math_note" class="note">—</td>
-        </tr>
-        <!-- الفيزياء -->
-        <tr>
-          <td class="subject-name">العلوم الفيزيائية</td>
-          <td><input type="number" id="physics_coeff" value="5" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="physics_exempt" py-change="toggle_exempt" data-id="physics" /></td>
-          <td><input type="number" id="physics_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="physics_tp" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="physics_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="physics_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="physics_avg" class="out">—</td>
-          <td id="physics_prod" class="out">—</td>
-          <td id="physics_note" class="note">—</td>
-        </tr>
-        <!-- العلوم الطبيعية -->
-        <tr>
-          <td class="subject-name">علوم الطبيعة والحياة</td>
-          <td><input type="number" id="science_coeff" value="6" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="science_exempt" py-change="toggle_exempt" data-id="science" /></td>
-          <td><input type="number" id="science_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="science_tp" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="science_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="science_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="science_avg" class="out">—</td>
-          <td id="science_prod" class="out">—</td>
-          <td id="science_note" class="note">—</td>
-        </tr>
-        <!-- الإسلامية -->
-        <tr>
-          <td class="subject-name">العلوم الإسلامية</td>
-          <td><input type="number" id="islamic_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="islamic_exempt" py-change="toggle_exempt" data-id="islamic" /></td>
-          <td><input type="number" id="islamic_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="islamic_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="islamic_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="islamic_avg" class="out">—</td>
-          <td id="islamic_prod" class="out">—</td>
-          <td id="islamic_note" class="note">—</td>
-        </tr>
-        <!-- التاريخ والجغرافيا -->
-        <tr>
-          <td class="subject-name">التاريخ والجغرافيا</td>
-          <td><input type="number" id="history_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="history_exempt" py-change="toggle_exempt" data-id="history" /></td>
-          <td><input type="number" id="history_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="history_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="history_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="history_avg" class="out">—</td>
-          <td id="history_prod" class="out">—</td>
-          <td id="history_note" class="note">—</td>
-        </tr>
-        <!-- الفرنسية -->
-        <tr>
-          <td class="subject-name">اللغة الفرنسية</td>
-          <td><input type="number" id="french_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="french_exempt" py-change="toggle_exempt" data-id="french" /></td>
-          <td><input type="number" id="french_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="french_tp" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="french_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="french_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="french_avg" class="out">—</td>
-          <td id="french_prod" class="out">—</td>
-          <td id="french_note" class="note">—</td>
-        </tr>
-        <!-- الإنجليزية -->
-        <tr>
-          <td class="subject-name">اللغة الإنجليزية</td>
-          <td><input type="number" id="english_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="english_exempt" py-change="toggle_exempt" data-id="english" /></td>
-          <td><input type="number" id="english_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="english_tp" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="english_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="english_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="english_avg" class="out">—</td>
-          <td id="english_prod" class="out">—</td>
-          <td id="english_note" class="note">—</td>
-        </tr>
-        <!-- التربية الفنية -->
-        <tr>
-          <td class="subject-name">التربية الفنية</td>
-          <td><input type="number" id="art_coeff" value="1" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="art_exempt" checked py-change="toggle_exempt" data-id="art" /></td>
-          <td><input type="number" id="art_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="art_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="art_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="art_avg" class="out">معفى</td>
-          <td id="art_prod" class="out">معفى</td>
-          <td id="art_note" class="note">معفى</td>
-        </tr>
-        <!-- التربية البدنية -->
-        <tr>
-          <td class="subject-name">ت. البدنية والرياضية</td>
-          <td><input type="number" id="pe_coeff" value="1" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="pe_exempt" py-change="toggle_exempt" data-id="pe" /></td>
-          <td><input type="number" id="pe_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="pe_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="pe_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="pe_avg" class="out">—</td>
-          <td id="pe_prod" class="out">—</td>
-          <td id="pe_note" class="note">—</td>
-        </tr>
-        <!-- الأمازيغية -->
-        <tr>
-          <td class="subject-name">اللغة الأمازيغية</td>
-          <td><input type="number" id="tamazight_coeff" value="2" min="1" step="1" class="num" /></td>
-          <td><input type="checkbox" id="tamazight_exempt" checked py-change="toggle_exempt" data-id="tamazight" /></td>
-          <td><input type="number" id="tamazight_eval" min="0" max="20" step="0.25" class="num" /></td>
-          <td class="disabled-cell">--</td>
-          <td><input type="number" id="tamazight_test" min="0" max="20" step="0.25" class="num" /></td>
-          <td><input type="number" id="tamazight_exam" min="0" max="40" step="0.25" class="num" /></td>
-          <td id="tamazight_avg" class="out">معفى</td>
-          <td id="tamazight_prod" class="out">معفى</td>
-          <td id="tamazight_note" class="note">معفى</td>
-        </tr>
-        <!-- تثمين المطالعة -->
-        <tr class="bonus-row">
-          <td class="subject-name">تثمين المطالعة</td>
-          <td colspan="2" class="disabled-cell">—</td>
-          <td colspan="4">
-            <input type="number" id="reading_score" placeholder="علامة المطالعة /20 (اختياري)" min="0" max="20" step="0.01" class="num wide" />
-          </td>
-          <td id="reading_avg" class="out">—</td>
-          <td id="reading_prod" class="out">—</td>
-          <td id="reading_note" class="note">—</td>
-        </tr>
-        <!-- تثمين المشاريع -->
-        <tr class="bonus-row">
-          <td class="subject-name">تثمين المشاريع</td>
-          <td colspan="2" class="disabled-cell">—</td>
-          <td colspan="4">
-            <input type="number" id="projects_score" placeholder="علامة المشاريع /20 (اختياري)" min="0" max="20" step="0.01" class="num wide" />
-          </td>
-          <td id="projects_avg" class="out">—</td>
-          <td id="projects_prod" class="out">—</td>
-          <td id="projects_note" class="note">—</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr class="totals-row">
-          <td>المجاميع</td>
-          <td id="total_coeff">0</td>
-          <td colspan="6"></td>
-          <td id="total_prod">0.00</td>
-          <td></td>
-        </tr>
-      </tfoot>
-    </table>
+    <div class="table-wrap">
+      <table class="grades-table">
+        <thead>
+          <tr>
+            <th class="col-subject">المواد</th>
+            <th>معامل</th>
+            <th>معفى</th>
+            <th>التقييم المستمر /20</th>
+            <th>أعمال تطبيقية / تعبير شفوي /20</th>
+            <th>معدل الفروض /20</th>
+            <th>اختبار /40</th>
+            <th>معدل المادة /20</th>
+            <th>الجداء</th>
+            <th>تقديرات عامة</th>
+          </tr>
+        </thead>
+        <tbody id="grades-body">
+          <!-- العربية -->
+          <tr>
+            <td class="subject-name">اللغة العربية وآدابها</td>
+            <td><input type="number" id="arabic_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="arabic_exempt" py-change="toggle_exempt" data-id="arabic" /></td>
+            <td><input type="number" id="arabic_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="arabic_tp" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="arabic_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="arabic_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="arabic_avg" class="out">—</td>
+            <td id="arabic_prod" class="out">—</td>
+            <td id="arabic_note" class="note">—</td>
+          </tr>
+          <!-- الرياضيات -->
+          <tr>
+            <td class="subject-name">الرياضيات</td>
+            <td><input type="number" id="math_coeff" value="5" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="math_exempt" py-change="toggle_exempt" data-id="math" /></td>
+            <td><input type="number" id="math_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="math_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="math_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="math_avg" class="out">—</td>
+            <td id="math_prod" class="out">—</td>
+            <td id="math_note" class="note">—</td>
+          </tr>
+          <!-- الفيزياء -->
+          <tr>
+            <td class="subject-name">العلوم الفيزيائية</td>
+            <td><input type="number" id="physics_coeff" value="5" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="physics_exempt" py-change="toggle_exempt" data-id="physics" /></td>
+            <td><input type="number" id="physics_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="physics_tp" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="physics_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="physics_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="physics_avg" class="out">—</td>
+            <td id="physics_prod" class="out">—</td>
+            <td id="physics_note" class="note">—</td>
+          </tr>
+          <!-- العلوم الطبيعية -->
+          <tr>
+            <td class="subject-name">علوم الطبيعة والحياة</td>
+            <td><input type="number" id="science_coeff" value="6" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="science_exempt" py-change="toggle_exempt" data-id="science" /></td>
+            <td><input type="number" id="science_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="science_tp" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="science_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="science_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="science_avg" class="out">—</td>
+            <td id="science_prod" class="out">—</td>
+            <td id="science_note" class="note">—</td>
+          </tr>
+          <!-- الإسلامية -->
+          <tr>
+            <td class="subject-name">العلوم الإسلامية</td>
+            <td><input type="number" id="islamic_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="islamic_exempt" py-change="toggle_exempt" data-id="islamic" /></td>
+            <td><input type="number" id="islamic_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="islamic_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="islamic_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="islamic_avg" class="out">—</td>
+            <td id="islamic_prod" class="out">—</td>
+            <td id="islamic_note" class="note">—</td>
+          </tr>
+          <!-- التاريخ والجغرافيا -->
+          <tr>
+            <td class="subject-name">التاريخ والجغرافيا</td>
+            <td><input type="number" id="history_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="history_exempt" py-change="toggle_exempt" data-id="history" /></td>
+            <td><input type="number" id="history_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="history_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="history_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="history_avg" class="out">—</td>
+            <td id="history_prod" class="out">—</td>
+            <td id="history_note" class="note">—</td>
+          </tr>
+          <!-- الفرنسية -->
+          <tr>
+            <td class="subject-name">اللغة الفرنسية</td>
+            <td><input type="number" id="french_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="french_exempt" py-change="toggle_exempt" data-id="french" /></td>
+            <td><input type="number" id="french_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="french_tp" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="french_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="french_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="french_avg" class="out">—</td>
+            <td id="french_prod" class="out">—</td>
+            <td id="french_note" class="note">—</td>
+          </tr>
+          <!-- الإنجليزية -->
+          <tr>
+            <td class="subject-name">اللغة الإنجليزية</td>
+            <td><input type="number" id="english_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="english_exempt" py-change="toggle_exempt" data-id="english" /></td>
+            <td><input type="number" id="english_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="english_tp" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="english_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="english_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="english_avg" class="out">—</td>
+            <td id="english_prod" class="out">—</td>
+            <td id="english_note" class="note">—</td>
+          </tr>
+          <!-- التربية الفنية -->
+          <tr>
+            <td class="subject-name">التربية الفنية</td>
+            <td><input type="number" id="art_coeff" value="1" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="art_exempt" checked py-change="toggle_exempt" data-id="art" /></td>
+            <td><input type="number" id="art_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="art_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="art_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="art_avg" class="out">معفى</td>
+            <td id="art_prod" class="out">معفى</td>
+            <td id="art_note" class="note">معفى</td>
+          </tr>
+          <!-- التربية البدنية -->
+          <tr>
+            <td class="subject-name">ت. البدنية والرياضية</td>
+            <td><input type="number" id="pe_coeff" value="1" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="pe_exempt" py-change="toggle_exempt" data-id="pe" /></td>
+            <td><input type="number" id="pe_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="pe_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="pe_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="pe_avg" class="out">—</td>
+            <td id="pe_prod" class="out">—</td>
+            <td id="pe_note" class="note">—</td>
+          </tr>
+          <!-- الأمازيغية -->
+          <tr>
+            <td class="subject-name">اللغة الأمازيغية</td>
+            <td><input type="number" id="tamazight_coeff" value="2" min="1" step="1" class="num" /></td>
+            <td><input type="checkbox" id="tamazight_exempt" checked py-change="toggle_exempt" data-id="tamazight" /></td>
+            <td><input type="number" id="tamazight_eval" min="0" max="20" step="0.25" class="num" /></td>
+            <td class="disabled-cell">--</td>
+            <td><input type="number" id="tamazight_test" min="0" max="20" step="0.25" class="num" /></td>
+            <td><input type="number" id="tamazight_exam" min="0" max="40" step="0.25" class="num" /></td>
+            <td id="tamazight_avg" class="out">معفى</td>
+            <td id="tamazight_prod" class="out">معفى</td>
+            <td id="tamazight_note" class="note">معفى</td>
+          </tr>
+          <!-- تثمين المطالعة -->
+          <tr class="bonus-row">
+            <td class="subject-name">تثمين المطالعة</td>
+            <td colspan="2" class="disabled-cell">—</td>
+            <td colspan="4">
+              <input type="number" id="reading_score" placeholder="علامة المطالعة /20 (اختياري)" min="0" max="20" step="0.01" class="num wide" />
+            </td>
+            <td id="reading_avg" class="out">—</td>
+            <td id="reading_prod" class="out">—</td>
+            <td id="reading_note" class="note">—</td>
+          </tr>
+          <!-- تثمين المشاريع -->
+          <tr class="bonus-row">
+            <td class="subject-name">تثمين المشاريع</td>
+            <td colspan="2" class="disabled-cell">—</td>
+            <td colspan="4">
+              <input type="number" id="projects_score" placeholder="علامة المشاريع /20 (اختياري)" min="0" max="20" step="0.01" class="num wide" />
+            </td>
+            <td id="projects_avg" class="out">—</td>
+            <td id="projects_prod" class="out">—</td>
+            <td id="projects_note" class="note">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="totals-row">
+            <td>المجاميع</td>
+            <td id="total_coeff">0</td>
+            <td colspan="6"></td>
+            <td id="total_prod">0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
 
     <div class="summary-bar">
       <div class="summary-box">
