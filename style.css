@@ -232,3 +232,55 @@ button.outline:hover {
     border: none;
   }
 }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 8px;
+  }
+
+  .sheet {
+    padding: 10px;
+  }
+
+  .header-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .grades-table {
+    min-width: 760px;
+    font-size: 12px;
+  }
+
+  .num {
+    width: 56px;
+    font-size: 12px;
+  }
+
+  .summary-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-box {
+    border-left: none;
+    border-bottom: 1px solid #222;
+    font-size: 14px;
+  }
+
+  .summary-box:last-child {
+    border-bottom: none;
+  }
+}
